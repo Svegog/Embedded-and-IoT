@@ -9,9 +9,9 @@
 class Sonar: public ProximitySensor, public PresenceSensor {
 
 public:  
-  Sonar(int echoPin, int trigPin, long maxDistance);
+  Sonar(int echoPin, int trigPin, float maxDistance);
   float getDistance();
-  bool isDetected(); // funziona solo dopo la prima misurazione, da capire come implementarlo
+  bool isDetected(); // ritorna l'esito dell'ultima getDistance, va chiamata PRIMA
   void setTemperature(float temp);  
 
 private:

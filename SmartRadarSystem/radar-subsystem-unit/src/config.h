@@ -15,10 +15,17 @@
 #define TRIG_PIN 7 
 #define ECHO_PIN 8
 
-#define SONAR_MAX_DIST 1.0
-
 #define I2C_LCD_ADDRESS 0x27
 #define I2C_LCD_SDA A4
 #define I2C_LCD_SCL A5
+
+#define N_SECTORS 6
+#define BASEDEGREE (180/N_SECTORS)
+#define S1
+#define S2
+#define D1 0.20
+#define D2 0.50
+
+#define SONAR_MAX_DIST (D2 + 0.10)
 
 #endif

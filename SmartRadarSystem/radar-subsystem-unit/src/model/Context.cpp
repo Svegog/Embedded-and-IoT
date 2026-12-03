@@ -1,30 +1,45 @@
 #include "Context.h"
+#include "devices/sonar/Sonar.h"
 
 Context::Context(){
-  started = false;
-  stopped = false;
+  state = IDLE;
+  currentSector = 0;
+  clearDistances();
 }
 
-bool Context::isStarted(){
-  return started;
+void Context::setState(SystemState s){
+  state = s;
 }
 
-bool Context::isStopped(){
-  return stopped;
+Context::SystemState Context::getState(){
+  return state;
 }
 
-void Context::setStarted(){
-  started = true;
-  stopped = false;
+void Context::setCurrentSector(int sector){
+  if (sector >= 0 && sector < N_SECTORS){
+    currentSector = sector;
+  }
 }
 
-void Context::setStopped(){
-  stopped = true;
-  started = false;
+int Context::getCurrentSector(){
+  return currentSector;
 }
 
-void Context::reset(){
-  started = false;
-  stopped = false;
+void Context::setDistance(int sector, float distance){
+  if (sector >= 0 && sector < N_SECTORS){
+    distances[sector] = distance;
+  }
 }
 
+float Context::getDistance(int sector){
+  if (sector >= 0 && sector < N_SECTORS){
+    return distances[sector];
+  }
+  return NO_OBJ_DETECTED;
+}
+
+void Context::clearDistances(){
+  for (int i = 0; i < N_SECTORS; i++){
+    distances[i] = NO_OBJ_DETECTED;
+  }
+}

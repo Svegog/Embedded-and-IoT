@@ -14,6 +14,7 @@ class HWPlatform {
 public:
   HWPlatform();
   void init();
+  void sleep();
   void test();
 
   Button* getStartButton();

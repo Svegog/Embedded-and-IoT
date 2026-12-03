@@ -13,6 +13,7 @@ void Sonar::setTemperature(float temp){
   temperature = temp;
   timeOut = getTimeout();
 }
+
 float Sonar::getSoundSpeed(){
   return 331.5 + 0.6*temperature;   
 }

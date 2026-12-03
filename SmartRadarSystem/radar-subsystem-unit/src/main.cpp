@@ -24,24 +24,11 @@ void setup() {
   pHWPlatform = new HWPlatform();
   pHWPlatform->init();
 
-#ifndef __TESTING_HW__
-  pContext = new Context();
-
-  Task* pSweepingTask = new SweepingTask(pHWPlatform->getButton(), pHWPlatform->getMotor(), pContext);
-  pSweepingTask->init(50);
-
-  Task* pBlinkingTask = new BlinkingTask(pHWPlatform->getLed(), pContext);
-  pBlinkingTask->init(100);
-
-  sched.addTask(pSweepingTask);
-  sched.addTask(pBlinkingTask);
-#endif
-
 #ifdef __TESTING_HW__
-  /* Testing */
-  Task* pTestHWTask = new TestHWTask(pHWPlatform);
-  pTestHWTask->init(2000);
-  sched.addTask(pTestHWTask);
+ /* Testing */
+ Task* pTestHWTask = new TestHWTask(pHWPlatform);
+ pTestHWTask->init(500);
+ sched.addTask(pTestHWTask);
 #endif
 }
 
