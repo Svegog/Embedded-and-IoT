@@ -28,4 +28,9 @@
 
 #define SONAR_MAX_DIST (D2 + 0.10)
 
+// TEMPORANEI
+#define SWEEPING_PERIOD 50 
+#define MANAGER_PERIOD 50
+
+
 #endif

@@ -19,10 +19,28 @@ void setup() {
   MsgService.init();
   sched.init(50);
 
-  Logger.log(":::::: Sweeping System ::::::");
-  
   pHWPlatform = new HWPlatform();
   pHWPlatform->init();
+  pContext = new Context();
+
+  Task* pSweepingTask = new SweepingTask(
+    pHWPlatform->getMotor(),
+    pHWPlatform->getSonar(), // da finire i dispositivi
+    pContext
+  );
+  pSweepingTask->init(SWEEPING_PERIOD);
+  pSweepingTask->setActive(false);
+
+  Task* pTaskManager = new TaskManager(
+    pHWPlatform,
+    pContext,
+    pSweepingTask // DA METTERE L'ALTRO TASK
+  );
+  pTaskManager->init(MANAGER_PERIOD);
+
+  sched.addTask(pTaskManager);
+  sched.addTask(pSweepingTask);
+  // ULTIMO TASK
 
 #ifdef __TESTING_HW__
  /* Testing */
