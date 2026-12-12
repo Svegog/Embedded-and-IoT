@@ -9,22 +9,14 @@
 #define RESET_TIME 500
 
 
-SweepingTask::SweepingTask(Button* pButton, ServoMotor* pMotor, Context* pContext): 
-    pMotor(pMotor), pButton(pButton), pContext(pContext){
-    setState(IDLE);
+SweepingTask::SweepingTask(ServoMotor* pMotor, Sonar* pSonar, Context* pContext, float speed): 
+    pMotor(pMotor), pSonar(pSonar), pContext(pContext){
+    setState(SWEEPING_FWD);
+    this->currentSpeed = speed;
 }
   
 void SweepingTask::tick(){
-    switch (state){    
-    case IDLE: {
-        if (this->checkAndSetJustEntered()){
-            Logger.log(F("[SWT] IDLE"));
-        }
-        if (pButton->isPressed()){
-            setState(STARTING);
-        }
-        break;
-    }
+    switch (state){
     case SWEEPING_FWD: {        
         if (this->checkAndSetJustEntered()){
             Logger.log(F("[SWT] SWEEPING_FWD"));
@@ -36,11 +28,7 @@ void SweepingTask::tick(){
         currentPos = (((float) dt)/FWD_TIME)*180;
         pMotor->setPosition(currentPos);
 
-        if (pButton->isPressed()){
-            pContext->setStopped();
-            Logger.log(F("[SWT] STOPPED!"));
-            setState(RESETTING);
-        } else if (dt > FWD_TIME){
+        if (dt > FWD_TIME){
             setState(SWEEPING_BWD);
         }
         break;       
@@ -55,46 +43,17 @@ void SweepingTask::tick(){
         long dt = elapsedTimeInState();
         currentPos = (((float) dt)/BWD_TIME)*180;
         pMotor->setPosition(currentPos);
-
-        if (pButton->isPressed()){
-            Logger.log(F("[SWT] STOPPED!"));
-            pContext->setStopped();
-            toBeStopped = true;
-        } 
         
         if (dt > BWD_TIME){
-            if (!toBeStopped){
-                setState(SWEEPING_FWD);
-            } else {
-                setState(RESETTING);    
-            }
+            setState(SWEEPING_FWD);
         }
         break;       
     }
-    case STARTING: {
-        if (this->checkAndSetJustEntered()){
-            Logger.log(F("[SWT] STARTING"));
-        }
-        if (elapsedTimeInState() > START_TIME){
-            pContext->setStarted();
-            pMotor->on();
-            currentPos = 0;
-            toBeStopped = false;
-            setState(SWEEPING_FWD);
-        }
-        break;
     }
-    case RESETTING: {
-        if (this->checkAndSetJustEntered()){
-            Logger.log(F("[SWT] RESETTING"));
-        }
-        pMotor->setPosition(0);
-        if (elapsedTimeInState() > RESET_TIME){
-            pMotor->off();
-            setState(IDLE);
-        }
-    }
-    }
+}
+
+void SweepingTask::setSpeed(float speed) {
+    this->currentSpeed = speed;
 }
 
 void SweepingTask::setState(int s){

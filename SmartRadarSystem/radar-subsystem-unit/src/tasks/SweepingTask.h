@@ -3,33 +3,33 @@
 
 #include "kernel/Task.h"
 #include "devices/servo/ServoMotor.h"
-#include "devices/buttons/Button.h"
+#include "devices/sonar/Sonar.h"
 #include "model/Context.h"
 #include <Arduino.h>
 
 class SweepingTask: public Task {
 
 public:
-  SweepingTask(Button* pButton, ServoMotor* pMotor, Context* pContext); 
+  SweepingTask(ServoMotor* pMotor, Sonar* pSonar, Context* pContext, float speed); 
   void tick();
+  void setSpeed(float speed);
 
 private:  
   void setState(int state);
   long elapsedTimeInState();
-  void log(const String& msg);
   
   bool checkAndSetJustEntered();
   
-  enum { IDLE, STARTING, SWEEPING_FWD, SWEEPING_BWD, RESETTING } state;
+  enum { SWEEPING_FWD, SWEEPING_BWD } state;
   long stateTimestamp;
   bool justEntered;
 
-  Button* pButton;
   ServoMotor* pMotor;
+  Sonar* pSonar;
   Context* pContext;
 
+  float currentSpeed;
   int currentPos;
-  bool toBeStopped;
 };
 
 #endif
