@@ -21,8 +21,8 @@
 
 #define N_SECTORS 6
 #define BASEDEGREE (180/N_SECTORS)
-#define S1
-#define S2
+#define S1 2.0 // settori al secondo, vincoli: 1000 / speed > SETTLE_TIME; multiplo di periodo di Sweeping
+#define S2 4.0
 #define D1 0.20
 #define D2 0.50
 

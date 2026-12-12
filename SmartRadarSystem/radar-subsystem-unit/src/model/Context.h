@@ -10,7 +10,7 @@ public:
 
   Context();
 
-  void setState(SystemState s); // radar
+  void setState(SystemState s);
   SystemState getState();
 
   void setCurrentSector(int sector);

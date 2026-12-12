@@ -1,13 +1,12 @@
 #include "SweepingTask.h"
 #include <Arduino.h>
 #include "config.h"
-#include "kernel/Logger.h"
 
 #define SETTLE_TIME 150
 
 
 SweepingTask::SweepingTask(ServoMotor* pMotor, Sonar* pSonar, Context* pContext, float speed): 
-    pMotor(pMotor), pSonar(pSonar), pContext(pContext), currentSpeed(speed){
+    pMotor(pMotor), pSonar(pSonar), pContext(pContext){
     this->sector = 0;
     this->dir = 1;
     setState(MOVING);
