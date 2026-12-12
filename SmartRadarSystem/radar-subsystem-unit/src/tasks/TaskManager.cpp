@@ -4,7 +4,7 @@
 
 TaskManager::TaskManager(
     SweepingTask* pSweepingTask, 
-    Task* pBlinkingTask, 
+    BlinkingTask* pBlinkingTask, 
     Task* pManualSweepTask, 
     HWPlatform* pHWPlatform, 
     Context* pContext
@@ -15,7 +15,6 @@ TaskManager::TaskManager(
     pHWPlatform(pHWPlatform), 
     pContext(pContext){
 
-    sweepingSpeed = S1; // TOSEE, lasciamo qua o la mettiamo nel costruttore di SweepingTask?
     setState(Context::IDLE);
 
     pStartButton = pHWPlatform->getStartButton();
@@ -27,16 +26,71 @@ TaskManager::TaskManager(
 }
 
 void TaskManager::tick(){
+    float currentDistance = pContext->getMinDistance();
     switch (currentState)
     {
     case Context::IDLE:
         if (checkAndSetJustEntered()) {
-            pHWPlatform->sleep();
             allTaskOff();
+            pHWPlatform->sleep();
+        }
+
+        if (pStartButton->isPressed()) {
+            setState(Context::WORKING);
         }
         break;
-    
+    case Context::WORKING:
+        if (checkAndSetJustEntered()) {
+            pSweepingTask->setSpeed(S1);
+            pSweepingTask->setActive(true);
+            pWorkingLed->switchOn();
+        } 
+
+        if (pStopButton->isPressed()) {
+            setState(Context::IDLE);
+            break;
+        }
+
+        if (currentDistance <= D2 && currentDistance != NO_OBJ_DETECTED) {
+            if (currentDistance < D1) {
+                setState(Context::ALARM); // DA VALUTARE, facciamo passare sempre da PRE_ALARM?
+                pSweepingTask->setActive(false);
+            } else {
+                setState(Context::PRE_ALARM);
+            }
+        } 
+        break;
+    case Context::PRE_ALARM:
+        if (checkAndSetJustEntered()) {
+            pSweepingTask->setSpeed(S2);
+            pAlarmLed->switchOn();
+        }
+
+        if (pStopButton->isPressed()) {
+            setState(Context::IDLE);
+            break;
+        }
+
+        if (currentDistance >= D2 || currentDistance == NO_OBJ_DETECTED) {
+            setState(Context::WORKING);
+        } else if (currentDistance < D1) {
+            setState(Context::ALARM);
+        }
+        break;
+    case Context::ALARM:
+        if (checkAndSetJustEntered()) {
+            pSweepingTask->setActive(false);
+            pManualSweepTask->setActive(true);
+            pBlinkingTask->setActive(true);
+        }
+
+        if (pResetButton->isPressed()) {
+            allTaskOff();
+            setState(Context::WORKING);
+        }
+        break;
     default:
+        // ERRORE DA GESTIRE
         break;
     }
 }
@@ -46,6 +100,9 @@ void TaskManager::setState(Context::SystemState state){
     stateTimestamp = millis();
     justEntered = true;
     pContext->setState(state);
+
+    pWorkingLed->switchOff();
+    pAlarmLed->switchOff();
 }
 
 long TaskManager::elapsedTimeInState(){
@@ -62,6 +119,9 @@ bool TaskManager::checkAndSetJustEntered(){
 
 void TaskManager::allTaskOff() {
     pSweepingTask->setActive(false);
+    pSweepingTask->reset();
     pBlinkingTask->setActive(false);
+    pBlinkingTask->reset();
     pManualSweepTask->setActive(false);
+    pContext->clearDistances();
 }

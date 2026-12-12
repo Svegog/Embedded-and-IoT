@@ -20,6 +20,8 @@ public:
   float getDistance(int sector);
   void clearDistances();
 
+  float getMinDistance();
+
 private:
   SystemState state;
   int currentSector;

@@ -20,6 +20,7 @@ private:
   
   bool checkAndSetJustEntered();
   long timeForSector();
+  void reset();
   
   enum { MOVING, MEASURE } state;
   long stateTimestamp;

@@ -44,3 +44,7 @@ bool BlinkingTask::checkAndSetJustEntered(){
     }
     return bak;
 }
+
+void BlinkingTask::reset(){
+    state = OFF;
+}

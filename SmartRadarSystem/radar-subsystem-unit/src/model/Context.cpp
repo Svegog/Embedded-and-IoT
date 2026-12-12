@@ -43,3 +43,15 @@ void Context::clearDistances(){
     distances[i] = NO_OBJ_DETECTED;
   }
 }
+
+float Context::getMinDistance(){
+  float min = D2 + 0.1;
+  for (int i = 0; i < N_SECTORS; i++){
+    if (distances[i] == NO_OBJ_DETECTED) {
+      continue;
+    } else if (distances[i] < min) {
+      min = distances[i];
+    }
+  }
+  return min > D2 ? NO_OBJ_DETECTED : min;
+}

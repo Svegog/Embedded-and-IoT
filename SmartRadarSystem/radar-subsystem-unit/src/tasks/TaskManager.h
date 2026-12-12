@@ -14,7 +14,7 @@ class TaskManager: public Task {
     public: 
         TaskManager(
             SweepingTask* pSweepingTask, 
-            Task* pBlinkingTask, 
+            BlinkingTask* pBlinkingTask, 
             Task* pManualSweepTask, 
             HWPlatform* pHWPlatform, 
             Context* pContext
@@ -23,7 +23,7 @@ class TaskManager: public Task {
     
     private:
         SweepingTask* pSweepingTask; 
-        Task* pBlinkingTask;
+        BlinkingTask* pBlinkingTask;
         Task* pManualSweepTask;
         HWPlatform* pHWPlatform;
         Context* pContext;
@@ -38,7 +38,6 @@ class TaskManager: public Task {
 
         long stateTimestamp;
         bool justEntered;
-        float sweepingSpeed;
 
         Button* pStartButton;
         Button* pStopButton;

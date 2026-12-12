@@ -16,6 +16,7 @@ private:
   long elapsedTimeInState();
   
   bool checkAndSetJustEntered();
+  void reset();
   
   enum { OFF, ON } state;
   long stateTimestamp;
