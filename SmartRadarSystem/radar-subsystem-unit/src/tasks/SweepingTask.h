@@ -19,8 +19,9 @@ private:
   long elapsedTimeInState();
   
   bool checkAndSetJustEntered();
+  long timeForSector();
   
-  enum { SWEEPING_FWD, SWEEPING_BWD } state;
+  enum { MOVING, MEASURE } state;
   long stateTimestamp;
   bool justEntered;
 
@@ -28,8 +29,9 @@ private:
   Sonar* pSonar;
   Context* pContext;
 
+  int sector; // va da 0 a N_SECTOR - 1 in config
+  int dir; // sostituisce la cosa del prof di SWEEPINGFWD e l'altra
   float currentSpeed;
-  int currentPos;
 };
 
 #endif

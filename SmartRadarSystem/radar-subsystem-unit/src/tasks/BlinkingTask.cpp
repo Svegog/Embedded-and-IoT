@@ -1,48 +1,26 @@
 #include "tasks/BlinkingTask.h"
 #include <Arduino.h>
 #include "config.h"
-#include "kernel/Logger.h"
 
-BlinkingTask::BlinkingTask(Led* pLed, Context* pContext): 
-    pContext(pContext), pLed(pLed){
-    setState(IDLE);
+BlinkingTask::BlinkingTask(Led* pLed): 
+    pLed(pLed){
+    setState(OFF);
 }
   
 void BlinkingTask::tick(){
     switch (state){   
-    case IDLE: {
-        if (this->checkAndSetJustEntered()){
-            pLed->switchOff();
-            Logger.log(F("[BT] IDLE"));
-
-        }
-        if (pContext->isStarted()){
-            setState(OFF);
-        }
-        break;
-    }
     case OFF: {
         if (this->checkAndSetJustEntered()){
             pLed->switchOff();
-            Logger.log(F("[BT] OFF"));
         }
-        if (pContext->isStopped()){
-            setState(IDLE);
-        } else {
-             setState(ON);
-        }
+        setState(ON);
         break;
     }
     case ON: {
         if (this->checkAndSetJustEntered()){
             pLed->switchOn();
-            Logger.log(F("[BT] ON"));
         }
-        if (pContext->isStopped()){
-            setState(IDLE);
-        } else {
-            setState(OFF);
-        }
+        setState(OFF);
         break;
     }
     }

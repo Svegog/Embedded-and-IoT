@@ -3,51 +3,41 @@
 #include "config.h"
 #include "kernel/Logger.h"
 
-#define FWD_TIME 2000
-#define BWD_TIME 1000
-#define START_TIME 100
-#define RESET_TIME 500
+#define SETTLE_TIME 150
 
 
 SweepingTask::SweepingTask(ServoMotor* pMotor, Sonar* pSonar, Context* pContext, float speed): 
-    pMotor(pMotor), pSonar(pSonar), pContext(pContext){
-    setState(SWEEPING_FWD);
-    this->currentSpeed = speed;
+    pMotor(pMotor), pSonar(pSonar), pContext(pContext), currentSpeed(speed){
+    this->sector = 0;
+    this->dir = 1;
+    setState(MOVING);
 }
   
 void SweepingTask::tick(){
     switch (state){
-    case SWEEPING_FWD: {        
-        if (this->checkAndSetJustEntered()){
-            Logger.log(F("[SWT] SWEEPING_FWD"));
-        }
-        
-        /* update motor pos*/
+    case MOVING: {        
+            if (checkAndSetJustEntered()) {
+                pMotor->setPosition(sector * BASEDEGREE + BASEDEGREE / 2);
+                pContext->setCurrentSector(sector);
+            }
 
-        long dt = elapsedTimeInState();
-        currentPos = (((float) dt)/FWD_TIME)*180;
-        pMotor->setPosition(currentPos);
-
-        if (dt > FWD_TIME){
-            setState(SWEEPING_BWD);
-        }
+            if (elapsedTimeInState() >= SETTLE_TIME) {
+                setState(MEASURE);
+            }
         break;       
     }
-    case SWEEPING_BWD: {        
-        if (this->checkAndSetJustEntered()){
-            Logger.log(F("[SWT] SWEEPING_BWD"));
+    case MEASURE: {        
+        if (checkAndSetJustEntered()){
+            pContext->setDistance(sector, pSonar->getDistance());
         }
-
-        /* update motor pos*/
-        
-        long dt = elapsedTimeInState();
-        currentPos = (((float) dt)/BWD_TIME)*180;
-        pMotor->setPosition(currentPos);
-        
-        if (dt > BWD_TIME){
-            setState(SWEEPING_FWD);
+        if (elapsedTimeInState() >= timeForSector() - SETTLE_TIME){
+            if (sector + dir < 0 || sector + dir >= N_SECTORS){
+                dir = -dir;
+            }
+            sector += dir;
+            setState(MOVING);
         }
-        break;       
+        break;      
     }
     }
 }
@@ -72,4 +62,8 @@ bool SweepingTask::checkAndSetJustEntered(){
       justEntered = false;
     }
     return bak;
+}
+
+long SweepingTask::timeForSector(){
+    return (long)(1000.0/this->currentSpeed);
 }
