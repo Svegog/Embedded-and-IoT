@@ -3,16 +3,16 @@
 #include "config.h"
 
 TaskManager::TaskManager(
-    SweepingTask* pSweepingTask, 
-    BlinkingTask* pBlinkingTask, 
-    Task* pManualSweepTask, 
-    HWPlatform* pHWPlatform, 
+    SweepingTask* pSweepingTask,
+    BlinkingTask* pBlinkingTask,
+    Task* pManualSweepTask,
+    HWPlatform* pHWPlatform,
     Context* pContext
 ):
-    pSweepingTask(pSweepingTask), 
-    pBlinkingTask(pBlinkingTask), 
-    pManualSweepTask(pManualSweepTask), 
-    pHWPlatform(pHWPlatform), 
+    pSweepingTask(pSweepingTask),
+    pBlinkingTask(pBlinkingTask),
+    pManualSweepTask(pManualSweepTask),
+    pHWPlatform(pHWPlatform),
     pContext(pContext){
 
     pStartButton = pHWPlatform->getStartButton();
@@ -46,7 +46,7 @@ void TaskManager::tick(){
             pSweepingTask->setSpeed(S1);
             pSweepingTask->setActive(true);
             pWorkingLed->switchOn();
-        } 
+        }
 
         if (pStopButton->isPressed()) {
             setState(Context::IDLE);
@@ -60,7 +60,7 @@ void TaskManager::tick(){
             } else {
                 setState(Context::PRE_ALARM);
             }
-        } 
+        }
         break;
     case Context::PRE_ALARM:
         if (checkAndSetJustEntered()) {

@@ -5,7 +5,7 @@ Sonar::Sonar(int echoP, int trigP, float maxDistance) : echoPin(echoP), trigPin(
   temperature = 20; // default value
   timeOut = getTimeout();
   pinMode(trigPin, OUTPUT);
-  pinMode(echoPin, INPUT);  
+  pinMode(echoPin, INPUT);
 }
 
 void Sonar::setTemperature(float temp){
@@ -14,7 +14,7 @@ void Sonar::setTemperature(float temp){
 }
 
 float Sonar::getSoundSpeed(){
-  return 331.5 + 0.6*temperature;   
+  return 331.5 + 0.6*temperature;
 }
 
 long Sonar::getTimeout() {
@@ -27,14 +27,14 @@ float Sonar::getDistance(){
     digitalWrite(trigPin,HIGH);
     delayMicroseconds(5);
     digitalWrite(trigPin,LOW);
-    
+
     float tUS = pulseIn(echoPin, HIGH, timeOut);
     if (tUS == 0) {
       return NO_OBJ_DETECTED;
     } else {
       float t = tUS / 1000.0 / 1000.0 / 2;
       float d = t*getSoundSpeed();
-      return d;  
+      return d;
     }
 }
 

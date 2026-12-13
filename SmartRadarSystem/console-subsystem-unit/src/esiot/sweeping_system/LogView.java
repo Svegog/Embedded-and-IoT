@@ -19,14 +19,14 @@ class LogView extends JFrame  {
 		mainPanel.add(scrol);
 		this.getContentPane().add(mainPanel);
 	}
-	
+
 	public void log(String msg){
 		SwingUtilities.invokeLater(() -> {
 			String date = new Date().toString();
 			log.append("["+date+"] "+ msg +"\n");
 		});
 	}
-	
+
 	public void display() {
 		SwingUtilities.invokeLater(() -> {
 			this.setVisible(true);

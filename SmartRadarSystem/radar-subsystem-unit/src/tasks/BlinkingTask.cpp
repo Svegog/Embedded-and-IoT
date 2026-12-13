@@ -2,13 +2,13 @@
 #include <Arduino.h>
 #include "config.h"
 
-BlinkingTask::BlinkingTask(Led* pLed): 
+BlinkingTask::BlinkingTask(Led* pLed):
     pLed(pLed) {
     setState(OFF);
 }
-  
+
 void BlinkingTask::tick(){
-    switch (state){   
+    switch (state){
     case OFF: {
         if (this->checkAndSetJustEntered()){
             pLed->switchOff();

@@ -11,7 +11,7 @@ class ManualSweepTask: public Task {
     public:
         ManualSweepTask(ServoMotor* pMotor, Potentiometer* pPotentiometer);
         void tick();
-    
+
     private:
         ServoMotor* pMotor;
         Potentiometer* pPotentiometer;

@@ -17,9 +17,9 @@ void LedExt::switchOn(){
 }
 
 void LedExt::setIntensity(int value){
- currentIntensity = value;  
+ currentIntensity = value;
  if (isOn){
-   analogWrite(pin,currentIntensity);   
+   analogWrite(pin,currentIntensity);
  }
 }
 

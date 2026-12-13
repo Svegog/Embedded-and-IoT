@@ -6,16 +6,16 @@
 
 // MANCA LA TEMPERATURA E LA COMUNICAZIONE CON L'LCD
 
-SweepingTask::SweepingTask(ServoMotor* pMotor, Sonar* pSonar, Context* pContext): 
-    pMotor(pMotor), pSonar(pSonar), pContext(pContext), currentSpeed(S1) {
+SweepingTask::SweepingTask(ServoMotor* pMotor, Sonar* pSonar, Context* pContext, TempSensor* pTempSensor):
+    pMotor(pMotor), pSonar(pSonar), pContext(pContext), pTempSensor(pTempSensor), currentSpeed(S1) {
     this->sector = 0;
     this->dir = 1;
     setState(MOVING);
 }
-  
+
 void SweepingTask::tick(){
     switch (state){
-    case MOVING: {        
+    case MOVING: {
             if (checkAndSetJustEntered()) {
                 pMotor->setPosition(sector * BASEDEGREE + BASEDEGREE / 2);
                 pContext->setCurrentSector(sector);
@@ -24,10 +24,11 @@ void SweepingTask::tick(){
             if (elapsedTimeInState() >= SETTLE_TIME) {
                 setState(MEASURE);
             }
-        break;       
+        break;
     }
-    case MEASURE: {        
+    case MEASURE: {
         if (checkAndSetJustEntered()){
+            pSonar->setTemperature(pTempSensor->getTemperature());
             pContext->setDistance(sector, pSonar->getDistance());
             Serial.println(pContext->getDistance());
         }
@@ -38,7 +39,7 @@ void SweepingTask::tick(){
             sector += dir;
             setState(MOVING);
         }
-        break;      
+        break;
     }
     }
 }

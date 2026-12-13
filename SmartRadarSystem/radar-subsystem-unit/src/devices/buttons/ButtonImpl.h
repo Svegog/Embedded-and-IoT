@@ -4,8 +4,8 @@
 #include "Button.h"
 
 class ButtonImpl: public Button {
- 
-public: 
+
+public:
   ButtonImpl(int pin);
   bool isPressed();
 

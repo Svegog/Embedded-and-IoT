@@ -14,11 +14,11 @@ public:
   bool isOn();
   void setPosition(int angle);
   void off();
-    
+
 private:
-  int pin; 
+  int pin;
   bool _on;
-  ServoTimer2 motor; 
+  ServoTimer2 motor;
 };
 
 #endif

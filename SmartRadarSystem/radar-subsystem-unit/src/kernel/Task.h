@@ -11,7 +11,7 @@ public:
   /* periodic */
   virtual void init(int period){
     myPeriod = period;
-    periodic = true;  
+    periodic = true;
     active = true;
     timeElapsed = 0;
   }
@@ -32,7 +32,7 @@ public:
       timeElapsed = 0;
       return true;
     } else {
-      return false; 
+      return false;
     }
   }
 
@@ -61,7 +61,7 @@ public:
     timeElapsed = 0;
     this->active = active;
   }
-  
+
 private:
 
   int myPeriod;

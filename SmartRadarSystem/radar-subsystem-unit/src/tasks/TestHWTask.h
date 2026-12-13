@@ -7,10 +7,10 @@
 class TestHWTask: public Task {
 
 public:
-  TestHWTask(HWPlatform* pHW); 
+  TestHWTask(HWPlatform* pHW);
   void tick();
 
-private:  
+private:
   HWPlatform* pHW;
 };
 

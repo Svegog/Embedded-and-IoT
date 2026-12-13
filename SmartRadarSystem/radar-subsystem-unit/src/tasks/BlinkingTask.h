@@ -8,17 +8,17 @@
 class BlinkingTask: public Task {
 
 public:
-  BlinkingTask(Led* pLed); 
+  BlinkingTask(Led* pLed);
   void tick();
   void reset();
 
-private:  
+private:
   enum BlinkingState { OFF, ON };
   void setState(BlinkingState state);
   long elapsedTimeInState();
-  
+
   bool checkAndSetJustEntered();
-  
+
   BlinkingState state;
   long stateTimestamp;
   bool justEntered;

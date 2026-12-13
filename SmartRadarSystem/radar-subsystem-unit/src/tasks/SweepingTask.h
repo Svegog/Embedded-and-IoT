@@ -4,13 +4,14 @@
 #include "kernel/Task.h"
 #include "devices/servo/ServoMotor.h"
 #include "devices/sonar/Sonar.h"
+#include "devices/temp/TempSensor.h"
 #include "model/Context.h"
 #include <Arduino.h>
 
 class SweepingTask: public Task {
 
 public:
-  SweepingTask(ServoMotor* pMotor, Sonar* pSonar, Context* pContext); 
+  SweepingTask(ServoMotor* pMotor, Sonar* pSonar, Context* pContext, TempSensor* pTempSensor);
   void tick();
   void setSpeed(float speed);
   void reset();
@@ -20,10 +21,10 @@ private:
 
   void setState(SweepingState state);
   long elapsedTimeInState();
-  
+
   bool checkAndSetJustEntered();
   long timeForSector();
-  
+
   SweepingState state;
   long stateTimestamp;
   bool justEntered;
@@ -31,6 +32,7 @@ private:
   ServoMotor* pMotor;
   Sonar* pSonar;
   Context* pContext;
+  TempSensor* pTempSensor;
 
   int sector; // va da 0 a N_SECTOR - 1 in config
   int dir; // sostituisce la cosa del prof di SWEEPINGFWD e l'altra

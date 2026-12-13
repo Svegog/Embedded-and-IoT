@@ -5,9 +5,9 @@
 
 
 class LoggerService {
-    
-public: 
-  
+
+public:
+
   void log(const String& msg);
 };
 
