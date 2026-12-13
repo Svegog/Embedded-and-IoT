@@ -10,15 +10,16 @@ class BlinkingTask: public Task {
 public:
   BlinkingTask(Led* pLed); 
   void tick();
+  void reset();
 
 private:  
-  void setState(int state);
+  void setState(BlinkingState state);
   long elapsedTimeInState();
   
   bool checkAndSetJustEntered();
-  void reset();
   
-  enum { OFF, ON } state;
+  enum BlinkingState { OFF, ON };
+  BlinkingState state;
   long stateTimestamp;
   bool justEntered;
 

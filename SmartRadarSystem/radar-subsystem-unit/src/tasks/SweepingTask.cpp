@@ -71,5 +71,5 @@ long SweepingTask::timeForSector(){
 void SweepingTask::reset(){
     sector = 0;
     dir = 1;
-    state = MOVING;
+    setState(MOVING);
 }

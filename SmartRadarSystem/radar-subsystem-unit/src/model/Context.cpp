@@ -45,7 +45,7 @@ void Context::clearDistances(){
 }
 
 float Context::getMinDistance(){
-  float min = D2 + 0.1;
+  float min = SONAR_MAX_DIST;
   for (int i = 0; i < N_SECTORS; i++){
     if (distances[i] == NO_OBJ_DETECTED) {
       continue;

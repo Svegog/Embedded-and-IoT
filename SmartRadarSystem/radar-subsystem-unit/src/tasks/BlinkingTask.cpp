@@ -27,7 +27,7 @@ void BlinkingTask::tick(){
 }
 
 
-void BlinkingTask::setState(int s){
+void BlinkingTask::setState(BlinkingState s){
     state = s;
     stateTimestamp = millis();
     justEntered = true;
@@ -46,5 +46,5 @@ bool BlinkingTask::checkAndSetJustEntered(){
 }
 
 void BlinkingTask::reset(){
-    state = OFF;
+    setState(OFF);
 }

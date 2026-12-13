@@ -8,8 +8,7 @@
 #include "tasks/SweepingTask.h"
 #include "tasks/BlinkingTask.h"
 #include "tasks/ManualSweepTask.h"
-
-// #define __TESTING_HW__
+#include "tasks/TaskManager.h"
 
 Scheduler sched;
 
@@ -32,22 +31,22 @@ void setup() {
   pSweepingTask->init(SWEEPING_PERIOD);
 
   BlinkingTask* pBlinkingTask = new BlinkingTask(
-    pHWPlatform->getAlarmLed();
+    pHWPlatform->getAlarmLed()
   );
   pBlinkingTask->init(BLINKING_PERIOD);
 
   Task* pManualSweepTask = new ManualSweepTask(
-    pHWPlatform->getMotor();
-    pHWPlatform->getPotentiometer();
+    pHWPlatform->getMotor(),
+    pHWPlatform->getPotentiometer()
   );
   pManualSweepTask->init(MANUAL_SWEEP_PERIOD);
 
   Task* pTaskManager = new TaskManager(
-    pHWPlatform,
-    pContext,
     pSweepingTask,
     pBlinkingTask,
-    pManualSweepTask
+    pManualSweepTask,
+    pHWPlatform,
+    pContext
   );
   pTaskManager->init(MANAGER_PERIOD);
 

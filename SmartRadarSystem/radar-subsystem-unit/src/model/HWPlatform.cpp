@@ -13,7 +13,8 @@
 #include "devices/temp/TempSensorTMP36.h"
 #include "devices/potentiometer/Pot.h"
 
-void wakeUp(){}
+void wakeUp(){
+}
 
 void HWPlatform::sleep(){
   pWorkingLed->switchOff();
@@ -27,6 +28,7 @@ void HWPlatform::sleep(){
   sleep_mode(); // l'esecuzione si ferma qui fino a START
   sleep_disable();
   disableInterrupt(START_PIN);
+  pServo->on();
 }
 
 HWPlatform::HWPlatform(){
@@ -45,6 +47,7 @@ HWPlatform::HWPlatform(){
 
 void HWPlatform::init(){
   pSonar->setTemperature(pTempSensor->getTemperature());
+  pServo->on();
 }
 
 Button* HWPlatform::getStartButton(){

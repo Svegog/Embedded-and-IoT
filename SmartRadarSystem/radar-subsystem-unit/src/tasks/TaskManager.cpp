@@ -71,7 +71,7 @@ void TaskManager::tick(){
             break;
         }
 
-        if (currentDistance >= D2 || currentDistance == NO_OBJ_DETECTED) {
+        if (currentDistance > D2 || currentDistance == NO_OBJ_DETECTED) {
             setState(Context::WORKING);
         } else if (currentDistance < D1) {
             setState(Context::ALARM);
