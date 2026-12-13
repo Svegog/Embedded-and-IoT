@@ -7,6 +7,7 @@
 #include "tasks/TestHWTask.h"
 #include "tasks/SweepingTask.h"
 #include "tasks/BlinkingTask.h"
+#include "tasks/ManualSweepTask.h"
 
 // #define __TESTING_HW__
 
@@ -23,24 +24,37 @@ void setup() {
   pHWPlatform->init();
   pContext = new Context();
 
-  Task* pSweepingTask = new SweepingTask(
+  SweepingTask* pSweepingTask = new SweepingTask(
     pHWPlatform->getMotor(),
-    pHWPlatform->getSonar(), // da finire i dispositivi
+    pHWPlatform->getSonar(),
     pContext
   );
   pSweepingTask->init(SWEEPING_PERIOD);
-  pSweepingTask->setActive(false);
+
+  BlinkingTask* pBlinkingTask = new BlinkingTask(
+    pHWPlatform->getAlarmLed();
+  );
+  pBlinkingTask->init(BLINKING_PERIOD);
+
+  Task* pManualSweepTask = new ManualSweepTask(
+    pHWPlatform->getMotor();
+    pHWPlatform->getPotentiometer();
+  );
+  pManualSweepTask->init(MANUAL_SWEEP_PERIOD);
 
   Task* pTaskManager = new TaskManager(
     pHWPlatform,
     pContext,
-    pSweepingTask // DA METTERE L'ALTRO TASK
+    pSweepingTask,
+    pBlinkingTask,
+    pManualSweepTask
   );
   pTaskManager->init(MANAGER_PERIOD);
 
   sched.addTask(pTaskManager);
   sched.addTask(pSweepingTask);
-  // ULTIMO TASK
+  sched.addTask(pBlinkingTask);
+  sched.addTask(pManualSweepTask);
 
 #ifdef __TESTING_HW__
  /* Testing */
