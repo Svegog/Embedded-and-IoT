@@ -2,8 +2,8 @@
 #define __BUTTON__
 
 class Button {
- 
-public: 
+
+public:
   virtual bool isPressed() = 0;
 };
 

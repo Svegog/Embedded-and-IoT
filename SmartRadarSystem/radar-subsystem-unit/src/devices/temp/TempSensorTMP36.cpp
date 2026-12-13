@@ -6,13 +6,13 @@
 
 /*
  * TMP36: sensing interval [-40°C,  +125°C] mapped linearly in [0.1Vdc, 1.7Vdc]
- * so 
+ * so
  * - 0°C => tension: 500mV
  * - a change of 1 °C => change of 10mV
  * - precision: +- 2°C
  * formula °C = ((ADC value * 0.00488) - 0.5) / 0.01
  * where:
- * -  ADC value = analogue value read 
+ * -  ADC value = analogue value read
  * - 0.00488 =  5Vdc/1024 = ADC precision
  * - 0.5 = Tension at zero degree
  * - 0.01 = stepVoltPerDegree
@@ -22,23 +22,23 @@
  * - instead of 0.00488 (i.e. 5Vdc/1024 = 0.00488) => 0.0032 (3.3Vdc/1024)/
  */
 TempSensorTMP36::TempSensorTMP36(int p) : pin(p){
-} 
-  
+}
+
 float TempSensorTMP36::getTemperature(){
   float values[5];
   float max = -1;
-  float min = 100; 
-  
-  /* 
-     simple strategy for input conditioning: 
+  float min = 100;
+
+  /*
+     simple strategy for input conditioning:
      - doing multiple measurements, discarding mix and max and returning the average
   */
-  
+
   for (int i = 0; i < 5; i++){
     int value = analogRead(pin);
     /* this is the formula for the TMP36*/
     float valueInCelsius = ((value * 0.00488) - 0.5) / 0.01;
-    values[i] = valueInCelsius;    
+    values[i] = valueInCelsius;
     if (valueInCelsius < min){
       min = valueInCelsius;
     } else if (valueInCelsius > max){

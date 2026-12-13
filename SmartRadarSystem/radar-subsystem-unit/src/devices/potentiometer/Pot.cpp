@@ -4,10 +4,10 @@
 Potentiometer::Potentiometer(int pin){
   this->pin = pin;
   sync(); // validate starting values
-} 
-  
+}
+
 void Potentiometer::sync(){
-  value = analogRead(pin);  
+  value = analogRead(pin);
   updateSyncTime(millis());
 }
 

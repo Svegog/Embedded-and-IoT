@@ -2,8 +2,8 @@
 #define __PRESENCE__
 
 class PresenceSensor {
- 
-public: 
+
+public:
   virtual bool isDetected() = 0;
 };
 

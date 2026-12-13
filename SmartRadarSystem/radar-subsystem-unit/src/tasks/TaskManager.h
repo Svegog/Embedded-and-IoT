@@ -11,25 +11,25 @@
 
 class TaskManager: public Task {
 
-    public: 
+    public:
         TaskManager(
-            SweepingTask* pSweepingTask, 
-            BlinkingTask* pBlinkingTask, 
-            Task* pManualSweepTask, 
-            HWPlatform* pHWPlatform, 
+            SweepingTask* pSweepingTask,
+            BlinkingTask* pBlinkingTask,
+            Task* pManualSweepTask,
+            HWPlatform* pHWPlatform,
             Context* pContext
         );
         void tick();
-    
+
     private:
-        SweepingTask* pSweepingTask; 
+        SweepingTask* pSweepingTask;
         BlinkingTask* pBlinkingTask;
         Task* pManualSweepTask;
         HWPlatform* pHWPlatform;
         Context* pContext;
 
         Context::SystemState currentState;
-          
+
         long elapsedTimeInState();
         bool checkAndSetJustEntered();
         void setState(Context::SystemState state);

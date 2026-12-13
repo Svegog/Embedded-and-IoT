@@ -8,7 +8,7 @@
 
 class Sonar: public ProximitySensor/*, public PresenceSensor*/ {
 
-public:  
+public:
   Sonar(int echoPin, int trigPin, float maxDistance);
   float getDistance();
   void setTemperature(float temp);
@@ -16,11 +16,11 @@ public:
 private:
     float getSoundSpeed();
     long getTimeout();
-    
-    float temperature;    
+
+    float temperature;
     int echoPin, trigPin;
     long timeOut;
     float maxDistance;
 };
 
-#endif 
+#endif

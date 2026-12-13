@@ -2,16 +2,16 @@
 #define __POT__
 
 class Potentiometer {
- 
-public: 
+
+public:
   Potentiometer(int pin);
-  
+
   float getValue();
 
   virtual void sync();
   long getLastSyncTime();
 
-protected: 
+protected:
   void updateSyncTime(long time);
 
 private:

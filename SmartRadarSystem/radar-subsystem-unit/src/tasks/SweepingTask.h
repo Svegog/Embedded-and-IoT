@@ -10,7 +10,7 @@
 class SweepingTask: public Task {
 
 public:
-  SweepingTask(ServoMotor* pMotor, Sonar* pSonar, Context* pContext); 
+  SweepingTask(ServoMotor* pMotor, Sonar* pSonar, Context* pContext);
   void tick();
   void setSpeed(float speed);
   void reset();
@@ -20,10 +20,10 @@ private:
 
   void setState(SweepingState state);
   long elapsedTimeInState();
-  
+
   bool checkAndSetJustEntered();
   long timeForSector();
-  
+
   SweepingState state;
   long stateTimestamp;
   bool justEntered;

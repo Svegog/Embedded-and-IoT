@@ -2,13 +2,13 @@
 #include "Arduino.h"
 
 ServoMotorImpl::ServoMotorImpl(int pin){
-  this->pin = pin;  
+  this->pin = pin;
   _on = false;
-} 
+}
 
 void ServoMotorImpl::on(){
   // updated values: min is 544, max 2400 (see ServoTimer2 doc)
-  motor.attach(pin); //, 544, 2400);    
+  motor.attach(pin); //, 544, 2400);
   _on = true;
 }
 
@@ -22,14 +22,14 @@ void ServoMotorImpl::setPosition(int angle){
 	} else if (angle < 0){
 		angle = 0;
 	}
-  // 750 -> 0, 2250 -> 180 
+  // 750 -> 0, 2250 -> 180
   // 750 + angle*(2250-750)/180
   // updated values: min is 544, max 2400 (see ServoTimer2 doc)
   float coeff = (2400.0-544.0)/180;
-  motor.write(544 + angle*coeff);              
+  motor.write(544 + angle*coeff);
 }
 
 void ServoMotorImpl::off(){
   _on = false;
-  motor.detach();    
+  motor.detach();
 }

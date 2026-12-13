@@ -12,7 +12,7 @@
 #define TEMP_PIN A1
 #define SERVO_PIN 9
 
-#define TRIG_PIN 7 
+#define TRIG_PIN 7
 #define ECHO_PIN 8
 
 #define I2C_LCD_ADDRESS 0x27
@@ -29,7 +29,7 @@
 #define SONAR_MAX_DIST (D2 + 0.10)
 
 // TEMPORANEI
-#define SWEEPING_PERIOD 50 
+#define SWEEPING_PERIOD 50
 #define MANAGER_PERIOD 50
 #define BLINKING_PERIOD 100
 #define MANUAL_SWEEP_PERIOD 50

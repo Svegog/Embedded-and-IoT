@@ -15,9 +15,9 @@ Msg* MsgServiceClass::receiveMsg(){
     msgAvailable = false;
     currentMsg = NULL;
     content = "";
-    return msg;  
+    return msg;
   } else {
-    return NULL; 
+    return NULL;
   }
 }
 
@@ -26,11 +26,11 @@ void MsgServiceClass::init(){
   content.reserve(256);
   content = "";
   currentMsg = NULL;
-  msgAvailable = false;  
+  msgAvailable = false;
 }
 
 void MsgServiceClass::sendMsg(const String& msg){
-  Serial.println(msg);  
+  Serial.println(msg);
 }
 
 void serialEvent() {
@@ -39,9 +39,9 @@ void serialEvent() {
     char ch = (char) Serial.read();
     if (ch == '\n'){
       MsgService.currentMsg = new Msg(content);
-      MsgService.msgAvailable = true;      
+      MsgService.msgAvailable = true;
     } else {
-      content += ch;      
+      content += ch;
     }
   }
 }
@@ -56,10 +56,10 @@ Msg* MsgServiceClass::receiveMsg(Pattern& pattern){
     msgAvailable = false;
     currentMsg = NULL;
     content = "";
-    return msg;  
+    return msg;
   } else {
-    return NULL; 
-  } 
+    return NULL;
+  }
 }
 
 

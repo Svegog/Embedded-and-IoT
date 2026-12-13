@@ -4,7 +4,7 @@
 #include "Led.h"
 #include "LightExt.h"
 
-class LedExt:  public LightExt, public Led { 
+class LedExt:  public LightExt, public Led {
 public:
   LedExt(int pin);
   LedExt(int pin, int intensity);
