@@ -6,12 +6,12 @@
 
 #define NO_OBJ_DETECTED -1
 
-class Sonar: public ProximitySensor, public PresenceSensor {
+class Sonar: public ProximitySensor/*, public PresenceSensor*/ {
 
 public:  
   Sonar(int echoPin, int trigPin, float maxDistance);
   float getDistance();
-  void setTemperature(float temp);  
+  void setTemperature(float temp);
 
 private:
     float getSoundSpeed();
