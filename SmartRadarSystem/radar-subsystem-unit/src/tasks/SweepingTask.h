@@ -7,11 +7,10 @@
 #include "model/Context.h"
 #include <Arduino.h>
 
-
 class SweepingTask: public Task {
 
 public:
-  SweepingTask(ServoMotor* pMotor, Sonar* pSonar, Context* pContext, float speed); 
+  SweepingTask(ServoMotor* pMotor, Sonar* pSonar, Context* pContext); 
   void tick();
   void setSpeed(float speed);
 
