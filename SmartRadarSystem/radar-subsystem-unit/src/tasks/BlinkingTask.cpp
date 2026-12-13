@@ -3,7 +3,7 @@
 #include "config.h"
 
 BlinkingTask::BlinkingTask(Led* pLed): 
-    pLed(pLed){
+    pLed(pLed) {
     setState(OFF);
 }
   

@@ -13,12 +13,12 @@ public:
   void reset();
 
 private:  
+  enum BlinkingState { OFF, ON };
   void setState(BlinkingState state);
   long elapsedTimeInState();
   
   bool checkAndSetJustEntered();
   
-  enum BlinkingState { OFF, ON };
   BlinkingState state;
   long stateTimestamp;
   bool justEntered;
