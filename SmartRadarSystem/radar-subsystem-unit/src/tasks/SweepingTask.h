@@ -15,14 +15,16 @@ public:
   void setSpeed(float speed);
   void reset();
 
-private:  
-  void setState(int state);
+private:
+  enum SweepingState { MOVING, MEASURE };
+
+  void setState(SweepingState state);
   long elapsedTimeInState();
   
   bool checkAndSetJustEntered();
   long timeForSector();
   
-  enum { MOVING, MEASURE } state;
+  SweepingState state;
   long stateTimestamp;
   bool justEntered;
 
