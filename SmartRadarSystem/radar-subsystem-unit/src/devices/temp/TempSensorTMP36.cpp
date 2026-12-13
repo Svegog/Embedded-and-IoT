@@ -2,7 +2,23 @@
 #include "Arduino.h"
 #include "kernel/Logger.h"
 
-#define VCC ((float)5)
+#define BANDGAP_VOLTAGE 1.1   // riferimento interno ATmega328P (+-10%, calibrabile col tester)
+#define TEMP_MIN_VALID -20.0
+#define TEMP_MAX_VALID 60.0
+#define TEMP_DEFAULT 20.0
+
+/*
+ * Misura la Vcc reale leggendo il bandgap interno (1.1V) rispetto ad AVcc.
+ * Serve perché da USB Vcc non è 5.00V e cala quando il servo si muove.
+ */
+static float readVcc(){
+  ADMUX = _BV(REFS0) | _BV(MUX3) | _BV(MUX2) | _BV(MUX1);
+  delay(2); // assestamento del riferimento
+  ADCSRA |= _BV(ADSC);
+  while (bit_is_set(ADCSRA, ADSC));
+  uint16_t result = ADC;
+  return BANDGAP_VOLTAGE * 1023.0 / result;
+}
 
 /*
  * TMP36: sensing interval [-40°C,  +125°C] mapped linearly in [0.1Vdc, 1.7Vdc]
@@ -26,22 +42,20 @@ TempSensorTMP36::TempSensorTMP36(int p) : pin(p){
 
 float TempSensorTMP36::getTemperature(){
   float values[5];
-  float max = -1;
-  float min = 100;
+  float max = -1000;
+  float min = 1000;
 
-  /*
-     simple strategy for input conditioning:
-     - doing multiple measurements, discarding mix and max and returning the average
-  */
+  float vcc = readVcc();
+  analogRead(pin); // scartata: il mux deve assestarsi dopo il cambio di canale
 
   for (int i = 0; i < 5; i++){
     int value = analogRead(pin);
-    /* this is the formula for the TMP36*/
-    float valueInCelsius = ((value * 0.00488) - 0.5) / 0.01;
+    float valueInCelsius = ((value * vcc / 1024.0) - 0.5) / 0.01;
     values[i] = valueInCelsius;
     if (valueInCelsius < min){
       min = valueInCelsius;
-    } else if (valueInCelsius > max){
+    }
+    if (valueInCelsius > max){
       max = valueInCelsius;
     }
   }
@@ -53,9 +67,11 @@ float TempSensorTMP36::getTemperature(){
       count++;
     }
   }
-  if (count == 0){
-    return values[0];
-  } else {
-    return sum/count;
+  float temp = (count == 0) ? values[0] : sum / count;
+
+  // sensore assente o guasto: valore non plausibile
+  if (temp < TEMP_MIN_VALID || temp > TEMP_MAX_VALID){
+    return TEMP_DEFAULT;
   }
+  return temp;
 }

@@ -28,9 +28,13 @@ void SweepingTask::tick(){
     }
     case MEASURE: {
         if (checkAndSetJustEntered()){
-            pSonar->setTemperature(pTempSensor->getTemperature());
-            pContext->setDistance(sector, pSonar->getDistance());
-            Serial.println(pContext->getDistance());
+            float temp = pTempSensor->getTemperature();
+            pSonar->setTemperature(temp);
+            float d = pSonar->getDistance();
+            pContext->setDistance(sector, d);
+            Serial.print(F("S")); Serial.print(sector);
+            Serial.print(F(" d=")); Serial.print(d);
+            Serial.print(F(" T=")); Serial.println(temp);
         }
         if (elapsedTimeInState() >= timeForSector() - SETTLE_TIME){
             if (sector + dir < 0 || sector + dir >= N_SECTORS){

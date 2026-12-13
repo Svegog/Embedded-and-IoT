@@ -18,23 +18,22 @@ float Sonar::getSoundSpeed(){
 }
 
 long Sonar::getTimeout() {
-  return (long)(2.0 * maxDistance / getSoundSpeed() * 1000000.0);
+  return (long)(2.0 * maxDistance / getSoundSpeed() * 1000000.0) + 1000; // margine per la latenza dell'eco
 }
 
 float Sonar::getDistance(){
-    digitalWrite(trigPin,LOW);
-    delayMicroseconds(3);
-    digitalWrite(trigPin,HIGH);
-    delayMicroseconds(5);
-    digitalWrite(trigPin,LOW);
+    digitalWrite(trigPin, LOW);
+    delayMicroseconds(2);
+    digitalWrite(trigPin, HIGH);
+    delayMicroseconds(10); // HC-SR04: trigger >= 10 us
+    digitalWrite(trigPin, LOW);
 
-    float tUS = pulseIn(echoPin, HIGH, timeOut);
+    // pulseInLong usa micros(): non sottostima per colpa dell'ISR di ServoTimer2
+    unsigned long tUS = pulseInLong(echoPin, HIGH, timeOut);
     if (tUS == 0) {
       return NO_OBJ_DETECTED;
-    } else {
-      float t = tUS / 1000.0 / 1000.0 / 2;
-      float d = t*getSoundSpeed();
-      return d;
     }
+    float d = tUS / 1000000.0 / 2 * getSoundSpeed();
+    return d > maxDistance ? NO_OBJ_DETECTED : d;
 }
 

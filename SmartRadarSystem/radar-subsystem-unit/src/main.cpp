@@ -26,7 +26,8 @@ void setup() {
   SweepingTask* pSweepingTask = new SweepingTask(
     pHWPlatform->getMotor(),
     pHWPlatform->getSonar(),
-    pContext
+    pContext,
+    pHWPlatform->getTempSensor()
   );
   pSweepingTask->init(SWEEPING_PERIOD);
 
