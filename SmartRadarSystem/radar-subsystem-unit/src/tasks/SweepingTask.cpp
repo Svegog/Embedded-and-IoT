@@ -29,6 +29,7 @@ void SweepingTask::tick(){
     case MEASURE: {        
         if (checkAndSetJustEntered()){
             pContext->setDistance(sector, pSonar->getDistance());
+            Serial.println(pContext->getDistance());
         }
         if (elapsedTimeInState() >= timeForSector() - SETTLE_TIME){
             if (sector + dir < 0 || sector + dir >= N_SECTORS){

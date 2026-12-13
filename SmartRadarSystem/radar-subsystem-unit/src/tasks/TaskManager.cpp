@@ -15,14 +15,14 @@ TaskManager::TaskManager(
     pHWPlatform(pHWPlatform), 
     pContext(pContext){
 
-    setState(Context::IDLE);
-
     pStartButton = pHWPlatform->getStartButton();
     pStopButton = pHWPlatform->getStopButton();
     pResetButton = pHWPlatform->getResetButton();
 
     pWorkingLed = pHWPlatform->getWorkingLed();
     pAlarmLed = pHWPlatform->getAlarmLed();
+
+    setState(Context::IDLE);
 }
 
 void TaskManager::tick(){
@@ -31,6 +31,7 @@ void TaskManager::tick(){
     {
     case Context::IDLE:
         if (checkAndSetJustEntered()) {
+            Serial.println("Entering IDLE");
             allTaskOff();
             pHWPlatform->sleep();
         }
@@ -41,6 +42,7 @@ void TaskManager::tick(){
         break;
     case Context::WORKING:
         if (checkAndSetJustEntered()) {
+            Serial.println("Entering WORKING");
             pSweepingTask->setSpeed(S1);
             pSweepingTask->setActive(true);
             pWorkingLed->switchOn();
@@ -62,6 +64,7 @@ void TaskManager::tick(){
         break;
     case Context::PRE_ALARM:
         if (checkAndSetJustEntered()) {
+            Serial.println("Entering PREALARM");
             pSweepingTask->setSpeed(S2);
             pAlarmLed->switchOn();
         }
@@ -79,6 +82,7 @@ void TaskManager::tick(){
         break;
     case Context::ALARM:
         if (checkAndSetJustEntered()) {
+            Serial.println("Entering ALARM");
             pSweepingTask->setActive(false);
             pManualSweepTask->setActive(true);
             pBlinkingTask->setActive(true);
@@ -90,7 +94,7 @@ void TaskManager::tick(){
         }
         break;
     default:
-        // ERRORE DA GESTIRE
+        Serial.println("ERRORE");
         break;
     }
 }
