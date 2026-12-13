@@ -7,6 +7,7 @@
 #include "model/Context.h"
 #include <Arduino.h>
 
+
 class SweepingTask: public Task {
 
 public:
@@ -14,15 +15,17 @@ public:
   void tick();
   void setSpeed(float speed);
 
-private:  
-  void setState(int state);
+private:
+  enum SweepingState { MOVING, MEASURE };
+
+  void setState(SweepingState state);
   long elapsedTimeInState();
   
   bool checkAndSetJustEntered();
   long timeForSector();
   void reset();
   
-  enum { MOVING, MEASURE } state;
+  SweepingState state;
   long stateTimestamp;
   bool justEntered;
 

@@ -46,8 +46,8 @@ void SweepingTask::setSpeed(float speed) {
     this->currentSpeed = speed;
 }
 
-void SweepingTask::setState(int s){
-    state = s;
+void SweepingTask::setState(SweepingState s){
+    this->state = s;
     stateTimestamp = millis();
     justEntered = true;
 }
