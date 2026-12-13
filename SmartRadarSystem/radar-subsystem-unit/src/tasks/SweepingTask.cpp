@@ -7,7 +7,7 @@
 // MANCA LA TEMPERATURA E LA COMUNICAZIONE CON L'LCD
 
 SweepingTask::SweepingTask(ServoMotor* pMotor, Sonar* pSonar, Context* pContext): 
-    pMotor(pMotor), pSonar(pSonar), pContext(pContext){
+    pMotor(pMotor), pSonar(pSonar), pContext(pContext), currentSpeed(S1) {
     this->sector = 0;
     this->dir = 1;
     setState(MOVING);
