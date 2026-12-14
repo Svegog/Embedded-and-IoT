@@ -5,5 +5,5 @@ void LoggerService::log(const String& msg){
     MsgService.sendMsg("lo:"+msg);
 }
 
-
+LoggerService Logger;
 

@@ -1,5 +1,6 @@
 #include "Context.h"
 #include "devices/sonar/Sonar.h"
+#include "kernel/Logger.h"
 
 Context::Context(){
   state = IDLE;
@@ -9,6 +10,7 @@ Context::Context(){
 
 void Context::setState(SystemState s){
   state = s;
+  Logger.log("STATE: " + String(s));
 }
 
 Context::SystemState Context::getState(){
