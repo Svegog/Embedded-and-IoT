@@ -1,4 +1,4 @@
-package esiot.sweeping_system;
+package esiot.smartradar;
 
 import java.util.Date;
 

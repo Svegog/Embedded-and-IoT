@@ -1,4 +1,4 @@
-package esiot.sweeping_system;
+package esiot.smartradar;
 
 /**
  * Simple interface for an async msg communication channel

@@ -1,4 +1,4 @@
-package esiot.sweeping_system;
+package esiot.smartradar;
 
 /**
  *
@@ -22,7 +22,7 @@ class DashboardLauncher   {
 	    view = new DashboardView();
 		log = new LogView();
 
-		String portName = "/dev/cu.usbmodem212201";
+		String portName = "/dev/ttyACM0";
 		DashboardController contr = new DashboardController(portName,view,log);
 		view.registerController(contr);
 

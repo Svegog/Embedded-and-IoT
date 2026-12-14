@@ -1,4 +1,4 @@
-package esiot.sweeping_system;
+package esiot.smartradar;
 
 import java.awt.BorderLayout;
 import java.awt.Dimension;
