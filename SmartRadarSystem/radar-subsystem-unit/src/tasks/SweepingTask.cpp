@@ -4,8 +4,6 @@
 
 #define SETTLE_TIME 150
 
-// MANCA LA TEMPERATURA E LA COMUNICAZIONE CON L'LCD
-
 SweepingTask::SweepingTask(ServoMotor* pMotor, Sonar* pSonar, Context* pContext, TempSensor* pTempSensor):
     pMotor(pMotor), pSonar(pSonar), pContext(pContext), pTempSensor(pTempSensor), currentSpeed(S1) {
     this->sector = 0;

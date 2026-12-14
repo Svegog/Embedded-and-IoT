@@ -12,6 +12,7 @@
 #include "devices/sonar/Sonar.h"
 #include "devices/temp/TempSensorTMP36.h"
 #include "devices/potentiometer/Pot.h"
+#include "devices/lcd/LcdI2C.h"
 
 void wakeUp(){
 }
@@ -43,6 +44,7 @@ HWPlatform::HWPlatform(){
   pServo = new ServoMotorImpl(SERVO_PIN);
   pSonar = new Sonar(ECHO_PIN, TRIG_PIN, SONAR_MAX_DIST);
   pTempSensor = new TempSensorTMP36(TEMP_PIN);
+  pLCD = new LcdI2C(I2C_LCD_ADDRESS, COLUMN, ROW);
 }
 
 void HWPlatform::init(){
@@ -84,6 +86,10 @@ TempSensor* HWPlatform::getTempSensor(){
 
 Potentiometer* HWPlatform::getPotentiometer() {
   return this->pPotentiometer;
+}
+
+Lcd* HWPlatform::getLCD() {
+  return this->pLCD;
 }
 
 void HWPlatform::test(){

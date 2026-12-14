@@ -8,6 +8,7 @@
 #include "devices/servo/ServoMotor.h"
 #include "devices/sonar/Sonar.h"
 #include "devices/temp/TempSensor.h"
+#include "devices/lcd/Lcd.h"
 
 class HWPlatform {
 
@@ -26,6 +27,7 @@ public:
   Sonar* getSonar();
   TempSensor* getTempSensor();
   Potentiometer* getPotentiometer();
+  Lcd* getLCD();
 
 private:
   Button* pStartButton;
@@ -37,6 +39,7 @@ private:
   Sonar* pSonar;
   TempSensor* pTempSensor;
   Potentiometer* pPotentiometer;
+  Lcd* pLCD;
 };
 
 #endif

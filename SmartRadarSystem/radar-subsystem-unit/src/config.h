@@ -15,6 +15,8 @@
 #define TRIG_PIN 7
 #define ECHO_PIN 8
 
+#define COLUMN 16
+#define ROW 2
 #define I2C_LCD_ADDRESS 0x27
 #define I2C_LCD_SDA A4
 #define I2C_LCD_SCL A5
