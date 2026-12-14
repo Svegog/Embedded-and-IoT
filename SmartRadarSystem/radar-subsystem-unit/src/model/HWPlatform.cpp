@@ -21,6 +21,7 @@ void HWPlatform::sleep(){
   pWorkingLed->switchOff();
   pAlarmLed->switchOff();
   pServo->off();
+  pLCD->off();
   Serial.flush(); // svuota la seriale prima di dormire
 
   enableInterrupt(START_PIN | PINCHANGEINTERRUPT, wakeUp, RISING);
@@ -44,7 +45,7 @@ HWPlatform::HWPlatform(){
   pServo = new ServoMotorImpl(SERVO_PIN);
   pSonar = new Sonar(ECHO_PIN, TRIG_PIN, SONAR_MAX_DIST);
   pTempSensor = new TempSensorTMP36(TEMP_PIN);
-  pLCD = new LcdI2C(I2C_LCD_ADDRESS, COLUMN, ROW);
+  pLCD = new LcdI2C(I2C_LCD_ADDRESS);
 }
 
 void HWPlatform::init(){

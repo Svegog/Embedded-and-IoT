@@ -27,7 +27,8 @@ void setup() {
     pHWPlatform->getMotor(),
     pHWPlatform->getSonar(),
     pContext,
-    pHWPlatform->getTempSensor()
+    pHWPlatform->getTempSensor(),
+    pHWPlatform->getLCD()
   );
   pSweepingTask->init(SWEEPING_PERIOD);
 

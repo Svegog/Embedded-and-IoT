@@ -10,13 +10,10 @@ class LcdI2C: public Lcd {
         LcdI2C(int address);
 
         void on();
-        bool isOn();
         void printOnScreen(int sector, bool presence);
-        void clearScreen();
         void off();
 
     private:
-        bool isActive;
         LiquidCrystal_I2C lcd;
 };
 

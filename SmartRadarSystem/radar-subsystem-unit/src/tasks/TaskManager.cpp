@@ -21,6 +21,7 @@ TaskManager::TaskManager(
 
     pWorkingLed = pHWPlatform->getWorkingLed();
     pAlarmLed = pHWPlatform->getAlarmLed();
+    pLCD = pHWPlatform->getLCD();
 
     setState(Context::IDLE);
 }
@@ -46,6 +47,7 @@ void TaskManager::tick(){
             pSweepingTask->setSpeed(S1);
             pSweepingTask->setActive(true);
             pWorkingLed->switchOn();
+            pLCD->on();
         }
 
         if (pStopButton->isPressed()) {
@@ -86,6 +88,7 @@ void TaskManager::tick(){
             pSweepingTask->setActive(false);
             pManualSweepTask->setActive(true);
             pBlinkingTask->setActive(true);
+            pLCD->off();
         }
 
         if (pResetButton->isPressed()) {

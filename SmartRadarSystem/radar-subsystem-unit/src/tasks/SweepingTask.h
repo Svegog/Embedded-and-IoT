@@ -5,13 +5,14 @@
 #include "devices/servo/ServoMotor.h"
 #include "devices/sonar/Sonar.h"
 #include "devices/temp/TempSensor.h"
+#include "devices/lcd/Lcd.h"
 #include "model/Context.h"
 #include <Arduino.h>
 
 class SweepingTask: public Task {
 
 public:
-  SweepingTask(ServoMotor* pMotor, Sonar* pSonar, Context* pContext, TempSensor* pTempSensor);
+  SweepingTask(ServoMotor* pMotor, Sonar* pSonar, Context* pContext, TempSensor* pTempSensor, Lcd* LCD);
   void tick();
   void setSpeed(float speed);
   void reset();
@@ -33,6 +34,7 @@ private:
   Sonar* pSonar;
   Context* pContext;
   TempSensor* pTempSensor;
+  Lcd* pLCD;
 
   int sector; // va da 0 a N_SECTOR - 1 in config
   int dir; // sostituisce la cosa del prof di SWEEPINGFWD e l'altra

@@ -27,6 +27,7 @@ class TaskManager: public Task {
         Task* pManualSweepTask;
         HWPlatform* pHWPlatform;
         Context* pContext;
+        Lcd* pLCD;
 
         Context::SystemState currentState;
 
