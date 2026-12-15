@@ -1,5 +1,7 @@
 package esiot.smartradar.controller;
 
+import esiot.smartradar.comm.MessageParser;
+import esiot.smartradar.comm.MessageParserImpl;
 import esiot.smartradar.comm.SerialCommChannel;
 import esiot.smartradar.view.DashboardView;
 import esiot.smartradar.view.LogView;
@@ -9,15 +11,13 @@ public class MonitoringAgent extends Thread {
 	SerialCommChannel channel;
 	DashboardView view;
 	LogView logger;
-
-	static final String APP_PREFIX 	=  "sw:";
-	static final String LOG_PREFIX 	=  "lo:";
-
+	MessageParser parser;
 
 	public MonitoringAgent(SerialCommChannel channel, DashboardView view, LogView log) throws Exception {
 		this.view = view;
 		this.logger = log;
 		this.channel = channel;
+		this.parser = new MessageParserImpl(this.logger);
 	}
 
 	public void run(){
@@ -25,13 +25,7 @@ public class MonitoringAgent extends Thread {
 			try {
 				String msg = channel.receiveMsg();
 				// logger.log("new msg: "+msg);
-				if (msg.startsWith(APP_PREFIX)){
-					String cmd = msg.substring(APP_PREFIX.length());
-					logger.log("new command: "+cmd);
-
-				} else if (msg.startsWith(LOG_PREFIX)){
-					this.logger.log(msg.substring(LOG_PREFIX.length()));
-				}
+				parser.parse(msg);
 			} catch (Exception ex){
 				ex.printStackTrace();
 			}
