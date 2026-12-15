@@ -1,4 +1,4 @@
-package esiot.smartradar;
+package esiot.smartradar.view;
 
 import java.awt.BorderLayout;
 import java.awt.Dimension;
@@ -14,7 +14,9 @@ import java.util.LinkedList;
 
 import javax.swing.*;
 
-class DashboardView extends JFrame implements ActionListener  {
+import esiot.smartradar.controller.DashboardController;
+
+public class DashboardView extends JFrame implements ActionListener  {
 
 	private JButton start;
 	private JButton stop;

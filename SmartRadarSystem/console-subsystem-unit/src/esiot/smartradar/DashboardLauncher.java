@@ -1,5 +1,9 @@
 package esiot.smartradar;
 
+import esiot.smartradar.controller.DashboardController;
+import esiot.smartradar.view.DashboardView;
+import esiot.smartradar.view.LogView;
+
 /**
  *
  * An example of Dashboard for the Sweeping Case Study

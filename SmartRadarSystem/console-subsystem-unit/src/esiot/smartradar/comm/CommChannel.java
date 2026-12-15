@@ -1,4 +1,4 @@
-package esiot.smartradar;
+package esiot.smartradar.comm;
 
 /**
  * Simple interface for an async msg communication channel

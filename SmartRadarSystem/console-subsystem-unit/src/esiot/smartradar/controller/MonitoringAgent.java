@@ -1,4 +1,8 @@
-package esiot.smartradar;
+package esiot.smartradar.controller;
+
+import esiot.smartradar.comm.SerialCommChannel;
+import esiot.smartradar.view.DashboardView;
+import esiot.smartradar.view.LogView;
 
 public class MonitoringAgent extends Thread {
 

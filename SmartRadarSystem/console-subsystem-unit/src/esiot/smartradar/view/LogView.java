@@ -1,10 +1,10 @@
-package esiot.smartradar;
+package esiot.smartradar.view;
 
 import java.util.Date;
 
 import javax.swing.*;
 
-class LogView extends JFrame  {
+public class LogView extends JFrame  {
 
 	private JTextArea log;
 
