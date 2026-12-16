@@ -1,6 +1,7 @@
 #include "SweepingTask.h"
 #include <Arduino.h>
 #include "config.h"
+#include "kernel/MsgService.h"
 
 #define SETTLE_TIME 150
 
@@ -29,6 +30,9 @@ void SweepingTask::tick(){
             float temp = pTempSensor->getTemperature();
             pSonar->setTemperature(temp);
             float d = pSonar->getDistance();
+            
+            MsgService.sendMsg(String("sw:se:") + this->sector + ":" + d);
+
             pContext->setDistance(sector, d);
             pLCD->printOnScreen(sector, d != NO_OBJ_DETECTED);
 
