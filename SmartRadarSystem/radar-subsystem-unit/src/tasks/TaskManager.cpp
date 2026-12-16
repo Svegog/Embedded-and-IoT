@@ -1,6 +1,7 @@
 #include "TaskManager.h"
 #include <Arduino.h>
 #include "config.h"
+#include "kernel/MsgService.h"
 
 TaskManager::TaskManager(
     SweepingTask* pSweepingTask,
@@ -107,7 +108,7 @@ void TaskManager::setState(Context::SystemState state){
     stateTimestamp = millis();
     justEntered = true;
     pContext->setState(state);
-
+    MsgService.sendMsg(String("sw:st:") + Context::stateToString(state));
     pWorkingLed->switchOff();
     pAlarmLed->switchOff();
 }

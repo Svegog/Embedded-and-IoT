@@ -57,3 +57,18 @@ float Context::getMinDistance(){
   }
   return min > D2 ? NO_OBJ_DETECTED : min;
 }
+
+const char* Context::stateToString(SystemState state) {
+    switch (state) {
+    case IDLE:
+        return "IDLE";
+    case WORKING:
+        return "WORKING";
+    case PRE_ALARM:
+        return "PRE_ALARM";
+    case ALARM:
+        return "ALARM";
+    default:
+		return "UNKNOWN";
+    }
+}

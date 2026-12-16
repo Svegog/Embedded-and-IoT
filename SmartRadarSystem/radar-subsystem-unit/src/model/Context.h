@@ -22,6 +22,8 @@ public:
 
   float getMinDistance();
 
+  static const char* stateToString(SystemState state);
+
 private:
   SystemState state;
   int currentSector;
