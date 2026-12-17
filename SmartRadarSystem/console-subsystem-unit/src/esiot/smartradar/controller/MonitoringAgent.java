@@ -3,21 +3,15 @@ package esiot.smartradar.controller;
 import esiot.smartradar.comm.MessageParser;
 import esiot.smartradar.comm.MessageParserImpl;
 import esiot.smartradar.comm.SerialCommChannel;
-import esiot.smartradar.view.DashboardView;
-import esiot.smartradar.view.LogView;
 
 public class MonitoringAgent extends Thread {
 
-	SerialCommChannel channel;
-	DashboardView view;
-	LogView logger;
-	MessageParser parser;
+	private SerialCommChannel channel;
+	private MessageParser parser;
 
-	public MonitoringAgent(SerialCommChannel channel, DashboardView view, LogView log) throws Exception {
-		this.view = view;
-		this.logger = log;
+	public MonitoringAgent(SerialCommChannel channel, Controller controller) throws Exception {
 		this.channel = channel;
-		this.parser = new MessageParserImpl(this.logger);
+		this.parser = new MessageParserImpl(controller);
 	}
 
 	public void run(){

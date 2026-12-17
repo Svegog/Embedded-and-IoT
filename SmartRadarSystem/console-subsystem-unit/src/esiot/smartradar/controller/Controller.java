@@ -1,5 +1,11 @@
 package esiot.smartradar.controller;
 
-public interface Controller {
+import esiot.smartradar.model.RsuState;
+import esiot.smartradar.model.SectorInfo;
 
+public interface Controller {
+    void config(int numberOfSectors, float d1, float d2);
+    void changeState(RsuState newState);
+    void updateSector(SectorInfo newSectorInfo);
+    void log(String msg);
 }
