@@ -35,7 +35,7 @@ public class MessageParserImpl implements MessageParser {
                 System.out.println(params);
 
             } else if (cmd.startsWith(STATE_PREFIX)) {
-                String param = msg.substring(STATE_PREFIX.length());
+                String param = cmd.substring(STATE_PREFIX.length());
                 RsuState newState = RsuState.valueOf(param);
                 this.controller.changeState(newState);
 
