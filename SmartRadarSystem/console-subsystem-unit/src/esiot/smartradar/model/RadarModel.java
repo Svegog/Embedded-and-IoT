@@ -6,6 +6,6 @@ public interface RadarModel {
     RsuState getState();
     void setState(RsuState newState);
     List<Sector> getSectorList();
-    void setSectorDist(int SectorNumber, float distance);
+    void setSectorDist(SectorInfo newSectorInfo);
     int getNumberOfSectors();
 }

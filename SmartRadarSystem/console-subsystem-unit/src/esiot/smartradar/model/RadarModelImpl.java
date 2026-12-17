@@ -38,8 +38,8 @@ public class RadarModelImpl implements RadarModel {
     }
 
     @Override
-    public void setSectorDist(int SectorNumber, float distance) {
-        this.sectorList.get(SectorNumber).setDistance(distance);
+    public void setSectorDist(SectorInfo newSectorInfo) {
+        this.sectorList.get(newSectorInfo.number()).setDistance(newSectorInfo.distance());
     }
 
     @Override
