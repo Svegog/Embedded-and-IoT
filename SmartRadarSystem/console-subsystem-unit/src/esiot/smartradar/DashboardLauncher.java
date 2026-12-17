@@ -2,6 +2,7 @@ package esiot.smartradar;
 
 import esiot.smartradar.controller.DashboardController;
 import esiot.smartradar.view.DashboardView;
+import esiot.smartradar.view.DashboardViewImpl;
 import esiot.smartradar.view.LogView;
 
 /**
@@ -23,7 +24,7 @@ class DashboardLauncher   {
 			System.exit(1);
 		}*/
 
-	    view = new DashboardView();
+	    view = new DashboardViewImpl();
 		log = new LogView();
 
 		String portName = "/dev/ttyACM0";
