@@ -33,5 +33,6 @@ class DashboardLauncher   {
 
 		view.display();
 		log.display();
+		contr.config(6, 0.2f, 0.5f);
 	}
 }

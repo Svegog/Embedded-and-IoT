@@ -35,7 +35,7 @@ public class DashboardController implements Controller {
 
 	@Override
 	public void changeState(RsuState newState) {
-		this.model.setState(newState);
+		// this.model.setState(newState);
 		this.view.showState(newState);
 	}
 
