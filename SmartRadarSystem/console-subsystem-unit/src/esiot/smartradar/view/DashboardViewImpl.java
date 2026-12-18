@@ -2,6 +2,7 @@ package esiot.smartradar.view;
 
 import java.awt.BorderLayout;
 import java.awt.Dimension;
+import java.awt.FlowLayout;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.LayoutManager;
@@ -11,8 +12,10 @@ import java.awt.event.ActionListener;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 import java.util.LinkedList;
+import java.util.stream.Stream;
 
 import javax.swing.*;
+import javax.swing.table.DefaultTableModel;
 
 import esiot.smartradar.controller.DashboardController;
 import esiot.smartradar.model.RsuState;
@@ -23,44 +26,40 @@ public class DashboardViewImpl extends JFrame implements DashboardView, ActionLi
 	private JButton start;
 	private JButton stop;
 
-	private JTextField sweepingCount;
+	private JLabel stateLabel;
+
+	private DefaultTableModel tableModel;
 
 	private DashboardController controller;
 
 	public DashboardViewImpl(){
 		super(".:: Sweeping System ::.");
 		setSize(600,150);
-		this.setResizable(false);
+		this.setResizable(true);
 
 		JPanel mainPanel = new JPanel();
-		mainPanel.setLayout(new BoxLayout(mainPanel, BoxLayout.Y_AXIS));
-		mainPanel.add(Box.createRigidArea(new Dimension(0,20)));
+		mainPanel.setLayout(new BorderLayout());
 
-		JPanel infoLine = new JPanel();
-		infoLine.setLayout(new BoxLayout(infoLine, BoxLayout.LINE_AXIS));
-		sweepingCount = new JTextField("--");
-		sweepingCount.setEditable(false);
-		sweepingCount.setPreferredSize(new Dimension(200,15));
-		infoLine.add(new JLabel("Sweeping count:"));
-		infoLine.add(sweepingCount);
+		JPanel statePanel = new JPanel();
+		statePanel.setLayout(new FlowLayout());
 
-		mainPanel.add(infoLine);
-		mainPanel.add(Box.createRigidArea(new Dimension(0,20)));
-		mainPanel.setPreferredSize(new Dimension(200,20));
+		statePanel.add(new JLabel("State:"));
+		stateLabel = new JLabel("Idle");
+		statePanel.add(stateLabel);
 
-		JPanel buttonPanel = new JPanel();
-		start = new JButton("Start");
-		start.setEnabled(false);
-		start.addActionListener(this);
-		stop = new JButton("Stop");
-		stop.setEnabled(false);
-		stop.addActionListener(this);
-		buttonPanel.setLayout(new BoxLayout(buttonPanel, BoxLayout.X_AXIS));
-		buttonPanel.add(stop);
-		buttonPanel.add(start);
+		mainPanel.add(statePanel, BorderLayout.NORTH);
 
-		mainPanel.add(buttonPanel);
-		mainPanel.add(Box.createRigidArea(new Dimension(0,20)));
+		String[] columns = {"Sector", "Distance"};
+		this.tableModel = new DefaultTableModel(columns, 0) {
+			@Override
+			public boolean isCellEditable(final int row, final int column) {
+				return false;
+			}
+		};
+
+		JTable sectorsTable = new JTable(this.tableModel);
+		mainPanel.add(new JScrollPane(sectorsTable), BorderLayout.CENTER);
+
 		setContentPane(mainPanel);
 
 		addWindowListener(new WindowAdapter(){
@@ -93,20 +92,30 @@ public class DashboardViewImpl extends JFrame implements DashboardView, ActionLi
 
 	@Override
 	public void showState(RsuState state) {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Unimplemented method 'showState'");
+		SwingUtilities.invokeLater(() ->
+			this.stateLabel.setText(state.getName())
+		);
 	}
 
 	@Override
 	public void prepareSectors(int numberOfSectors) {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Unimplemented method 'prepareSectors'");
+		SwingUtilities.invokeLater(() -> {
+			this.tableModel.setRowCount(0);
+			for (int i = 0; i < numberOfSectors; i++) {
+				this.createSector(i + 1);
+			}
+		});
+	}
+
+	private void createSector(int n) {
+		this.tableModel.addRow(new Object[] {"Sector " + n, "No object Detected"});
 	}
 
 	@Override
 	public void updateSector(SectorInfo newInfo) {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Unimplemented method 'updateSector'");
+		SwingUtilities.invokeLater(() -> {
+			this.tableModel.setValueAt(newInfo.toString(), newInfo.number(), 1);
+		});
 	}
 
 	@Override
