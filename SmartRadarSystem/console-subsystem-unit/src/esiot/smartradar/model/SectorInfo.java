@@ -11,4 +11,9 @@ public record SectorInfo(int number, float distance) {
     public boolean hasObject() {
         return distance >= 0;
     }
+
+    @Override
+    public String toString() {
+        return this.hasObject() ? String.valueOf(this.distance) : "No Object Detected";
+    }
 }
