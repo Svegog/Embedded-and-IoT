@@ -36,9 +36,9 @@ void SweepingTask::tick(){
             pContext->setDistance(sector, d);
             pLCD->printOnScreen(sector, d != NO_OBJ_DETECTED);
 
-            Serial.print(F("S")); Serial.print(sector + 1);
-            Serial.print(F(" d=")); Serial.print(d);
-            Serial.print(F(" T=")); Serial.println(temp);
+            // Serial.print(F("S")); Serial.print(sector + 1);
+            // Serial.print(F(" d=")); Serial.print(d);
+            // Serial.print(F(" T=")); Serial.println(temp);
         }
         if (elapsedTimeInState() >= timeForSector() - SETTLE_TIME){
             if (sector + dir < 0 || sector + dir >= N_SECTORS){
