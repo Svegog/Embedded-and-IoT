@@ -6,19 +6,27 @@ import java.util.List;
 public class RadarModelImpl implements RadarModel {
 
     private RsuState state;
-    private final float d1;
-    private final float d2;
-    private final int numberOfSectors;
+    private float d1;
+    private float d2;
+    private int numberOfSectors;
     private final List<Sector> sectorList;
 
-    public RadarModelImpl(final float d1, final float d2, final int numberOfSectors) {
+    public RadarModelImpl() {
+        this.sectorList = new ArrayList<>();
+        this.state = RsuState.IDLE;
+    }
+
+    @Override
+    public void configModel(final int numberOfSectors, final float d1, final float d2) {
+        if (numberOfSectors <= 0 || d1 <= 0 || d2 <= 0 || d1 >= d2) {
+            throw new IllegalArgumentException();
+        }
         this.d1 = d1;
         this.d2 = d2;
         this.numberOfSectors = numberOfSectors;
-        this.state = RsuState.IDLE;
-        this.sectorList = new ArrayList<>();
+        this.sectorList.clear();
         for (int i = 0; i < numberOfSectors; i++) {
-            sectorList.add(new SectorImpl());
+            this.sectorList.add(new SectorImpl());
         }
     }
 
