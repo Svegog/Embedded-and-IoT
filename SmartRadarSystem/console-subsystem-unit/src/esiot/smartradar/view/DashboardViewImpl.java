@@ -2,8 +2,6 @@ package esiot.smartradar.view;
 
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 
@@ -14,9 +12,11 @@ import esiot.smartradar.controller.DashboardController;
 import esiot.smartradar.model.RsuState;
 import esiot.smartradar.model.SectorInfo;
 
-public class DashboardViewImpl extends JFrame implements DashboardView, ActionListener  {
+public class DashboardViewImpl extends JFrame implements DashboardView {
 
 	private static final String NO_OBJ_STR = "No Object Detected";
+	private static final int SLIDER_MIN = 0;
+	private static final int SLIDER_MAX = 180;
 
 	private JLabel stateLabel;
 
@@ -26,6 +26,7 @@ public class DashboardViewImpl extends JFrame implements DashboardView, ActionLi
 	private JButton releaseButton;
 	private JButton stopButton;
 	private JButton resetButton;
+	private JSlider slider;
 
 	private DashboardController controller;
 
@@ -62,18 +63,28 @@ public class DashboardViewImpl extends JFrame implements DashboardView, ActionLi
 
 		takeButton = new JButton("TAKE CONTROL");
 		controlPanel.add(takeButton);
+		takeButton.addActionListener(e -> {
+			this.showRemoteControls(true);
+			this.controller.takeRsuControl();
+		});
 
 		releaseButton = new JButton("RELEASE CONTROL");
 		releaseButton.setVisible(false);
 		controlPanel.add(releaseButton);
+		releaseButton.addActionListener(e -> {
+			this.showRemoteControls(false);
+			this.controller.releaseRsuControl();
+		});
 
 		stopButton = new JButton("STOP");
-		stopButton.setVisible(false);
 		controlPanel.add(stopButton);
 
 		resetButton = new JButton("RESET");
-		resetButton.setVisible(false);
 		controlPanel.add(resetButton);
+
+		slider = new JSlider(SLIDER_MIN, SLIDER_MAX);
+		slider.setVisible(false);
+		controlPanel.add(slider);
 
 		mainPanel.add(controlPanel, BorderLayout.SOUTH);
 
@@ -86,6 +97,14 @@ public class DashboardViewImpl extends JFrame implements DashboardView, ActionLi
 		});
 	}
 
+	private void showRemoteControls(boolean isRemoteActive) {
+		this.takeButton.setVisible(!isRemoteActive);
+		this.releaseButton.setVisible(isRemoteActive);
+		this.slider.setVisible(isRemoteActive);
+		this.stopButton.setVisible(!isRemoteActive);
+		this.resetButton.setVisible(!isRemoteActive);
+	}
+
 	public void display() {
 		SwingUtilities.invokeLater(() -> {
 			this.setVisible(true);
@@ -94,17 +113,6 @@ public class DashboardViewImpl extends JFrame implements DashboardView, ActionLi
 
 	public void registerController(DashboardController contr){
 		this.controller = contr;
-	}
-
-	public void actionPerformed(ActionEvent ev){
-		  try {
-			  /*
-			  if (ev.getSource() == ...){
-			  */
-		  } catch (Exception ex){
-			  ex.printStackTrace();
-
-		  }
 	}
 
 	@Override
