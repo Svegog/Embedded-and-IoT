@@ -1,18 +1,11 @@
 package esiot.smartradar.view;
 
 import java.awt.BorderLayout;
-import java.awt.Dimension;
 import java.awt.FlowLayout;
-import java.awt.Graphics;
-import java.awt.Graphics2D;
-import java.awt.LayoutManager;
-import java.awt.RenderingHints;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
-import java.util.LinkedList;
-import java.util.stream.Stream;
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
@@ -23,12 +16,16 @@ import esiot.smartradar.model.SectorInfo;
 
 public class DashboardViewImpl extends JFrame implements DashboardView, ActionListener  {
 
-	private JButton start;
-	private JButton stop;
+	private static final String NO_OBJ_STR = "No Object Detected";
 
 	private JLabel stateLabel;
 
 	private DefaultTableModel tableModel;
+
+	private JButton takeButton;
+	private JButton releaseButton;
+	private JButton stopButton;
+	private JButton resetButton;
 
 	private DashboardController controller;
 
@@ -59,6 +56,26 @@ public class DashboardViewImpl extends JFrame implements DashboardView, ActionLi
 
 		JTable sectorsTable = new JTable(this.tableModel);
 		mainPanel.add(new JScrollPane(sectorsTable), BorderLayout.CENTER);
+
+		JPanel controlPanel = new JPanel();
+		controlPanel.setLayout(new FlowLayout());
+
+		takeButton = new JButton("TAKE CONTROL");
+		controlPanel.add(takeButton);
+
+		releaseButton = new JButton("RELEASE CONTROL");
+		releaseButton.setVisible(false);
+		controlPanel.add(releaseButton);
+
+		stopButton = new JButton("STOP");
+		stopButton.setVisible(false);
+		controlPanel.add(stopButton);
+
+		resetButton = new JButton("RESET");
+		resetButton.setVisible(false);
+		controlPanel.add(resetButton);
+
+		mainPanel.add(controlPanel, BorderLayout.SOUTH);
 
 		setContentPane(mainPanel);
 
@@ -108,7 +125,7 @@ public class DashboardViewImpl extends JFrame implements DashboardView, ActionLi
 	}
 
 	private void createSector(int n) {
-		this.tableModel.addRow(new Object[] {"Sector " + n, "No object Detected"});
+		this.tableModel.addRow(new Object[] {"Sector " + n, NO_OBJ_STR});
 	}
 
 	@Override
@@ -120,7 +137,10 @@ public class DashboardViewImpl extends JFrame implements DashboardView, ActionLi
 
 	@Override
 	public void resetSectors() {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Unimplemented method 'resetSectors'");
+		SwingUtilities.invokeLater(() -> {
+			for (int i = 0; i < this.tableModel.getRowCount(); i++) {
+				this.tableModel.setValueAt(NO_OBJ_STR, i, 1);
+			}
+		});
 	}
 }
