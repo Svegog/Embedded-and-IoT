@@ -2,7 +2,6 @@ package esiot.smartradar.controller;
 
 import esiot.smartradar.comm.SerialCommChannel;
 import esiot.smartradar.model.RadarModel;
-import esiot.smartradar.model.RadarModelImpl;
 import esiot.smartradar.model.RsuState;
 import esiot.smartradar.model.SectorInfo;
 import esiot.smartradar.view.DashboardView;
@@ -21,9 +20,10 @@ public class DashboardControllerImpl implements DashboardController {
 	private LogView logger;
 	private RadarModel model;
 
-	public DashboardControllerImpl(String port, DashboardView view, LogView logger) throws Exception {
+	public DashboardControllerImpl(String port, RadarModel model, DashboardView view, LogView logger) throws Exception {
 		this.view = view;
 		this.logger = logger;
+		this.model = model;
 
 		channel = new SerialCommChannel(port,115200);
 		new MonitoringAgent(channel,this).start();
@@ -35,13 +35,13 @@ public class DashboardControllerImpl implements DashboardController {
 
 	@Override
 	public void config(int numberOfSectors, float d1, float d2) {
-		this.model = new RadarModelImpl(d1, d2, numberOfSectors);
+		this.model.configModel(numberOfSectors, d1, d2);
 		this.view.prepareSectors(numberOfSectors);
 	}
 
 	@Override
 	public void changeState(RsuState newState) {
-		// this.model.setState(newState);
+		this.model.setState(newState);
 		this.view.showState(newState);
 		if (newState == RsuState.IDLE) {
 			this.view.resetSectors();
