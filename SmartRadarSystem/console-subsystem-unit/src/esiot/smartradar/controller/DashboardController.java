@@ -1,53 +1,17 @@
 package esiot.smartradar.controller;
 
-import esiot.smartradar.comm.SerialCommChannel;
-import esiot.smartradar.model.RadarModel;
-import esiot.smartradar.model.RadarModelImpl;
 import esiot.smartradar.model.RsuState;
 import esiot.smartradar.model.SectorInfo;
-import esiot.smartradar.view.DashboardView;
-import esiot.smartradar.view.LogView;
 
-public class DashboardController implements Controller {
+public interface DashboardController {
+    void config(int numberOfSectors, float d1, float d2);
+    void changeState(RsuState newState);
+    void updateSector(SectorInfo newSectorInfo);
+    void log(String msg);
 
-	private SerialCommChannel channel;
-	private DashboardView view;
-	private LogView logger;
-	private RadarModel model;
-
-	public DashboardController(String port, DashboardView view, LogView logger) throws Exception {
-		this.view = view;
-		this.logger = logger;
-
-		channel = new SerialCommChannel(port,115200);
-		new MonitoringAgent(channel,this).start();
-
-		System.out.println("Waiting Arduino for rebooting...");
-		Thread.sleep(4000);
-		System.out.println("Ready.");
-	}
-
-	@Override
-	public void config(int numberOfSectors, float d1, float d2) {
-		this.model = new RadarModelImpl(d1, d2, numberOfSectors);
-		this.view.prepareSectors(numberOfSectors);
-	}
-
-	@Override
-	public void changeState(RsuState newState) {
-		// this.model.setState(newState);
-		this.view.showState(newState);
-	}
-
-	@Override
-	public void updateSector(SectorInfo newSectorInfo) {
-		this.model.setSectorDist(newSectorInfo);
-		this.view.updateSector(newSectorInfo);
-	}
-
-	@Override
-	public void log(String msg) {
-		this.logger.log(msg);
-	}
-
+    void takeControl();
+    void releaseControl();
+    void stop();
+    void reset();
+    void setRadarPos(int angle);
 }

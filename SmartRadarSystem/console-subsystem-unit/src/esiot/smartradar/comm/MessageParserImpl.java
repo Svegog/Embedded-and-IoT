@@ -1,7 +1,7 @@
 package esiot.smartradar.comm;
 
 
-import esiot.smartradar.controller.Controller;
+import esiot.smartradar.controller.DashboardController;
 import esiot.smartradar.model.RsuState;
 import esiot.smartradar.model.SectorInfo;
 
@@ -14,9 +14,9 @@ public class MessageParserImpl implements MessageParser {
     private static final String STATE_PREFIX = "st:";
     private static final String PARAMS_SEPARATOR = ":";
 
-    private Controller controller;
+    private DashboardController controller;
 
-    public MessageParserImpl(Controller controller) {
+    public MessageParserImpl(DashboardController controller) {
         this.controller = controller;
     }
 

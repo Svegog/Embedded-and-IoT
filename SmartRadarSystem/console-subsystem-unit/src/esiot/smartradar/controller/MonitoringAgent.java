@@ -9,7 +9,7 @@ public class MonitoringAgent extends Thread {
 	private SerialCommChannel channel;
 	private MessageParser parser;
 
-	public MonitoringAgent(SerialCommChannel channel, Controller controller) throws Exception {
+	public MonitoringAgent(SerialCommChannel channel, DashboardController controller) throws Exception {
 		this.channel = channel;
 		this.parser = new MessageParserImpl(controller);
 	}
