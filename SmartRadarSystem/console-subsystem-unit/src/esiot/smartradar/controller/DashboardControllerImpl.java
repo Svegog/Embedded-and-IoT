@@ -37,6 +37,9 @@ public class DashboardControllerImpl implements DashboardController {
 	public void changeState(RsuState newState) {
 		// this.model.setState(newState);
 		this.view.showState(newState);
+		if (newState == RsuState.IDLE) {
+			this.view.resetSectors();
+		}
 	}
 
 	@Override
