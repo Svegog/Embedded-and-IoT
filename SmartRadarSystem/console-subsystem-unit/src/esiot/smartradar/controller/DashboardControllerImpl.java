@@ -10,6 +10,12 @@ import esiot.smartradar.view.LogView;
 
 public class DashboardControllerImpl implements DashboardController {
 
+	private static final String TAKE_CMD = "take";
+	private static final String RELEASE_CMD = "release";
+	private static final String RESET_CMD = "reset";
+	private static final String STOP_CMD = "stop";
+	private static final String SET_POS_CMD = "pos";
+
 	private SerialCommChannel channel;
 	private DashboardView view;
 	private LogView logger;
@@ -54,33 +60,32 @@ public class DashboardControllerImpl implements DashboardController {
 	}
 
 	@Override
-	public void takeControl() {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Unimplemented method 'takeControl'");
+	public void takeRsuControl() {
+		this.sendCommand(TAKE_CMD);
 	}
 
 	@Override
-	public void releaseControl() {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Unimplemented method 'releaseControl'");
+	public void releaseRsuControl() {
+		this.sendCommand(RELEASE_CMD);
 	}
 
 	@Override
-	public void stop() {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Unimplemented method 'stop'");
+	public void stopRsu() {
+		this.sendCommand(STOP_CMD);
 	}
 
 	@Override
-	public void reset() {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Unimplemented method 'reset'");
+	public void resetRsu() {
+		this.sendCommand(RESET_CMD);
 	}
 
 	@Override
 	public void setRadarPos(int angle) {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Unimplemented method 'setRadarPos'");
+		this.sendCommand(SET_POS_CMD + ":" + angle);
+	}
+
+	private void sendCommand(String cmd) {
+		this.channel.sendMsg("cmd:" + cmd);
 	}
 
 }

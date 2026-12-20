@@ -9,9 +9,9 @@ public interface DashboardController {
     void updateSector(SectorInfo newSectorInfo);
     void log(String msg);
 
-    void takeControl();
-    void releaseControl();
-    void stop();
-    void reset();
+    void takeRsuControl();
+    void releaseRsuControl();
+    void stopRsu();
+    void resetRsu();
     void setRadarPos(int angle);
 }
