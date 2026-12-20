@@ -57,6 +57,8 @@ void setup() {
   sched.addTask(pBlinkingTask);
   sched.addTask(pManualSweepTask);
 
+  MsgService.sendMsg(String("sw:cfg:") + N_SECTORS + ":" + D1 + ":" + D2);
+
 #ifdef __TESTING_HW__
  /* Testing */
  Task* pTestHWTask = new TestHWTask(pHWPlatform);
